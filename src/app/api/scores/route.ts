@@ -1,0 +1,3 @@
+import { computeScore, type ScoreInputs, type ScoringContext } from "../../../lib/scoring/index.js";
+/** Framework-compatible POST handler. Production must authenticate, rate-limit, validate body size, and authorize publishing. */
+export async function POST(request:Request):Promise<Response>{try{const body=await request.json() as {inputs?:ScoreInputs;context?:ScoringContext};if(!body.inputs||!body.context)return Response.json({error:"inputs and context are required"},{status:400});return Response.json({data:computeScore(body.inputs,body.context)},{status:200,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});}catch(error){const message=error instanceof RangeError?error.message:"Invalid request";return Response.json({error:message},{status:400});}}
