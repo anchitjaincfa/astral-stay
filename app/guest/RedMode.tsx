@@ -1,0 +1,3 @@
+"use client";
+import {useLayoutEffect,useState} from "react";
+export function RedMode(){const [red,setRed]=useState<boolean|null>(null);useLayoutEffect(()=>{setRed(document.documentElement.dataset.guestLight==="red")},[]);function toggle(){const current=red??document.documentElement.dataset.guestLight==="red";const next=!current;setRed(next);sessionStorage.setItem("astral-red-mode",next?"on":"off");document.documentElement.dataset.guestLight=next?"red":"amber";}return <button className="guest-light-toggle" type="button" aria-pressed={red===true} onClick={toggle}>{red===true?"Use amber light":"Use red light"}</button>}

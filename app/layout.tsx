@@ -1,3 +1,4 @@
-import type {Metadata} from "next";import "./globals.css";import {Nav,Footer} from "./components";
+import type {Metadata} from "next";import "./globals.css";import "./guest.css";import {Nav,Footer} from "./components";import {ServiceWorkerRegistrar} from "./guest/ServiceWorkerRegistrar";
 export const metadata:Metadata={title:{default:"Astral Stay — Places worth looking up for",template:"%s — Astral Stay"},description:"A field index of remarkable stays, scored for dark skies, quiet, and access to wild places."};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><div className="grain"/><Nav/><main>{children}</main><Footer/></body></html>}
+const guestBoot=`(()=>{try{const p=location.pathname;const g=p==='/offline'||p==='/s/demo'||p.startsWith('/s/demo/');if(g){document.documentElement.dataset.guestRoute='true';document.documentElement.dataset.guestLight=sessionStorage.getItem('astral-red-mode')==='on'?'red':'amber';}}catch{}})()`;
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><head><script dangerouslySetInnerHTML={{__html:guestBoot}}/></head><body><ServiceWorkerRegistrar/><div className="grain"/><Nav/><main>{children}</main><Footer/></body></html>}

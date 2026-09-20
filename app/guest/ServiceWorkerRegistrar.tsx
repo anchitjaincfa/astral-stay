@@ -1,0 +1,3 @@
+"use client";
+import {useEffect,useLayoutEffect} from "react";import {usePathname} from "next/navigation";
+export function ServiceWorkerRegistrar(){const pathname=usePathname();useLayoutEffect(()=>{const guest=pathname==="/offline"||pathname==="/s/demo"||pathname.startsWith("/s/demo/");if(guest)document.documentElement.dataset.guestRoute="true";else delete document.documentElement.dataset.guestRoute;},[pathname]);useEffect(()=>{if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(()=>{/* Guest controls report actionable failures. */});}},[]);return null;}
