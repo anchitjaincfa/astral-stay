@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function Home(){return <main className="center"><section className="card"><p className="eyebrow">ASTRAL STAY</p><h1>Your stay guide is private.</h1><p>Open the secure link from your host. You can preview the guest experience below.</p><Link className="button" href="/s/demo">Open demo</Link></section></main>}
