@@ -1,0 +1,3 @@
+import type {Metadata} from "next";import {StayCard} from "../components";import {stays} from "../data";
+export const metadata:Metadata={title:"Field index"};
+export default function Stays(){return <section className="section directory"><div className="section-head"><div><p className="kicker">Field index / Volume 01</p><h1>Stays with<br/><em>signal.</em></h1></div><p>Independent assessments for travelers who care what happens after sunset. All listings below are synthetic product demonstrations.</p></div><div className="filter" aria-label="Directory summary"><span>03 stays</span><span>Dark sky ≥ 83</span><span>Quiet ≥ 87</span><span>USA</span></div><div className="card-grid">{stays.map((s,i)=><StayCard key={s.slug} stay={s} index={i}/>)}</div></section>}
