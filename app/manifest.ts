@@ -1,1 +1,0 @@
-import type {MetadataRoute} from "next";export default function manifest():MetadataRoute.Manifest{return {name:"Astral Stay Field Guide",short_name:"Astral Stay",description:"A sample offline-ready guest field guide.",start_url:"/s/demo",display:"standalone",background_color:"#100b07",theme_color:"#ffbd59"}}
