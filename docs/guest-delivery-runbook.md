@@ -6,13 +6,13 @@
 
 ## Offline contract
 
-The root layout registers `/sw.js`, so either guide can be the first entry point. One versioned cache (`astral-guest-pack-v2`) owns guest documents and their discovered same-origin Next.js scripts/styles.
+The root layout registers `/sw.js`, so either guide can be the first entry point. One versioned cache (`astral-guest-pack-v3`) owns guest documents and their discovered same-origin Next.js scripts/styles.
 
 - Guide navigations are cache-first. A cached response is returned immediately while a 2.5-second bounded refresh runs in the background.
-- The first uncached navigation waits at most 2.5 seconds, then shows the cached offline inspector or an honest 503 message.
+- A first uncached guide uses an ordinary network fetch; it is never labeled offline merely because the connection is slow. Only background refreshes of already-cached content use the 2.5-second bound.
 - Required scripts, styles, and fonts use stale-while-revalidate after the worker takes control.
 - “Save field pack” fetches both guide documents, the fallback, and assets referenced in their HTML.
-- “Remove field pack” deletes the entire guest cache.
+- “Remove field pack” deletes guest content and writes a persistent opt-out marker; browsing cannot silently rebuild the pack until the guest explicitly saves it again.
 - Saved content can be stale. Live weather, restrictions, closures, and emergency details are explicitly out of scope.
 
 ## Release check
